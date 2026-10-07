@@ -39,6 +39,19 @@ Recent history uses short conventional commits, especially `docs: ...` for docum
 
 PRs should describe the changed page mode or output mode, list manual verification commands, and mention any documentation updates. If user-visible behavior changes, update `SKILL.md`, `README.md`, and `CHANGELOG.md` together.
 
+## Release
+
+1. Bump the `version` field in `SKILL.md` and update its usage notes.
+2. Add a `CHANGELOG.md` entry headed `## vX.Y.Z (YYYY-MM-DD)`.
+3. After `git push`, GitHub Actions creates the release from the `SKILL.md` version. Do not create tags manually.
+
+## Documentation
+
+- After code changes, check every feature description, limitation, and prerequisite against actual behavior. Do not copy from older docs.
+- Limitations list only real constraints (platform, dependencies, things it cannot do). Usage belongs in the usage section.
+- Prerequisites list install and configuration dependencies (Chrome settings, `pandoc`), not limitations.
+- When a change touches several docs (`SKILL.md`, all four `README.md` languages), check each one.
+
 ## Security & Configuration Tips
 
 This skill depends on macOS, Google Chrome, `osascript`, and optional `pandoc`. Do not log cookies, tokens, or private page content in commits. Temporary exports belong in `/tmp`, not the repository.
