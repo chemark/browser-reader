@@ -27,18 +27,18 @@ description: 读取 Chrome 页面正文和图片，自动适配微信公众号�
 
 ```bash
 # 默认模式：输出纯文字 + 图片 URL 列表
-bash ~/.claude/skills/browser-reader/scripts/read_browser.sh [URL]
+bash ~/skill/browser-reader/scripts/read_browser.sh [URL]
 
 # 导出干净 HTML 文档（图片内嵌在正文位置，macOS 可直接预览）
-bash ~/.claude/skills/browser-reader/scripts/read_browser.sh [URL] --html
+bash ~/skill/browser-reader/scripts/read_browser.sh [URL] --html
 
 # 导出 Markdown 文档（需要 pandoc）
-bash ~/.claude/skills/browser-reader/scripts/read_browser.sh [URL] --md
+bash ~/skill/browser-reader/scripts/read_browser.sh [URL] --md
 ```
 
 - URL 可省略，省略时读取 Chrome 当前已打开的 tab
 - `--html` / `--md` 输出文件路径到 stdout（`/tmp/browser-reader-article.html` 或 `.md`）
-- 默认模式输出纯文字正文，图片 URL 列在 `[IMAGES]` 区块，收到后用 Read 工具逐一查看
+- 默认模式输出纯文字正文，图片 URL 列在 `[IMAGES]` 区块，收到后用读文件工具逐一查看
 
 导出 HTML 后可用 `open /tmp/browser-reader-article.html` 在 macOS 预览。
 
@@ -55,13 +55,13 @@ X 推文串模式自动触发（无需额外参数），默认只读原作者。
 
 ```bash
 # 默认：只读原作者
-bash ~/.claude/skills/browser-reader/scripts/read_browser.sh
+bash ~/skill/browser-reader/scripts/read_browser.sh
 
 # 只读指定用户（@ 可省略）
-bash ~/.claude/skills/browser-reader/scripts/read_browser.sh --user @somehandle
+bash ~/skill/browser-reader/scripts/read_browser.sh --user @somehandle
 
 # 读取所有人的推文（输出时显示每条的作者）
-bash ~/.claude/skills/browser-reader/scripts/read_browser.sh --all
+bash ~/skill/browser-reader/scripts/read_browser.sh --all
 ```
 
 输出格式：`[1/N]`…`[N/N]`，`--all` 模式每条前显示 `@作者`。
